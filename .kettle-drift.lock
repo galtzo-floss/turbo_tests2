@@ -3,50 +3,12 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        246,
-        355
+        247,
+        356
       ]
     }
   ],
   "- [kc] kettle-jem/template: updated 4 project files:\n- code and tests (1)": [
-    {
-      "file": "CHANGELOG.md",
-      "lines": [
-        57,
-        175
-      ]
-    }
-  ],
-  "- [kc] kettle-jem/template: updated 5 project files:\n- code and tests (1)": [
-    {
-      "file": "CHANGELOG.md",
-      "lines": [
-        28,
-        249,
-        311
-      ]
-    }
-  ],
-  "- code and tests (1)\n- dependencies (2)": [
-    {
-      "file": "CHANGELOG.md",
-      "lines": [
-        250,
-        335
-      ]
-    }
-  ],
-  "- code and tests (1)\n- dependencies (3)": [
-    {
-      "file": "CHANGELOG.md",
-      "lines": [
-        29,
-        134,
-        312
-      ]
-    }
-  ],
-  "- code and tests (1)\n- documentation (1)": [
     {
       "file": "CHANGELOG.md",
       "lines": [
@@ -55,17 +17,34 @@
       ]
     }
   ],
-  "- dependencies (3)\n- other (1)": [
+  "- [kc] kettle-jem/template: updated 5 project files:\n- code and tests (1)": [
     {
       "file": "CHANGELOG.md",
       "lines": [
-        30,
+        250,
+        312
+      ]
+    }
+  ],
+  "- code and tests (1)\n- dependencies (2)": [
+    {
+      "file": "CHANGELOG.md",
+      "lines": [
+        251,
+        336
+      ]
+    }
+  ],
+  "- code and tests (1)\n- dependencies (3)": [
+    {
+      "file": "CHANGELOG.md",
+      "lines": [
         135,
         313
       ]
     }
   ],
-  "- documentation (1)\n- other (1)": [
+  "- code and tests (1)\n- documentation (1)": [
     {
       "file": "CHANGELOG.md",
       "lines": [
@@ -74,13 +53,31 @@
       ]
     }
   ],
-  "- other (1)\n- workflows (1)": [
+  "- dependencies (3)\n- other (1)": [
+    {
+      "file": "CHANGELOG.md",
+      "lines": [
+        136,
+        314
+      ]
+    }
+  ],
+  "- documentation (1)\n- other (1)": [
     {
       "file": "CHANGELOG.md",
       "lines": [
         60,
-        178,
-        252
+        178
+      ]
+    }
+  ],
+  "- other (1)\n- workflows (1)": [
+    {
+      "file": "CHANGELOG.md",
+      "lines": [
+        61,
+        179,
+        253
       ]
     }
   ],
