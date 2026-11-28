@@ -515,6 +515,44 @@ RSpec.describe TurboTests::CLI do
       expect(captured_opts[:count]).to eq(4)
     end
 
+    it "subtracts a negative TURBO_TESTS2_MAX_PROCESSES from available CPUs" do
+      hide_env("PARALLEL_TEST_PROCESSORS")
+      stub_env("TURBO_TESTS2_MAX_PROCESSES" => "-2")
+      allow(Etc).to receive(:nprocessors).and_return(20)
+
+      run_cli([])
+
+      expect(captured_opts[:count]).to eq(18)
+    end
+
+    it "subtracts a negative TURBO_TESTS2_MAX_PROCESSES from PARALLEL_TEST_PROCESSORS when set" do
+      stub_env("PARALLEL_TEST_PROCESSORS" => "10", "TURBO_TESTS2_MAX_PROCESSES" => "-2")
+
+      run_cli([])
+
+      expect(captured_opts[:count]).to eq(8)
+    end
+
+    it "clamps a negative TURBO_TESTS2_MAX_PROCESSES to at least 1 process" do
+      hide_env("PARALLEL_TEST_PROCESSORS")
+      stub_env("TURBO_TESTS2_MAX_PROCESSES" => "-4")
+      allow(Etc).to receive(:nprocessors).and_return(4)
+
+      run_cli([])
+
+      expect(captured_opts[:count]).to eq(1)
+    end
+
+    it "clamps a negative TURBO_TESTS2_MAX_PROCESSES exceeding available CPUs to 1 process" do
+      hide_env("PARALLEL_TEST_PROCESSORS")
+      stub_env("TURBO_TESTS2_MAX_PROCESSES" => "-8")
+      allow(Etc).to receive(:nprocessors).and_return(2)
+
+      run_cli([])
+
+      expect(captured_opts[:count]).to eq(1)
+    end
+
     it "lets an explicit count override the inherited maximum process ceiling" do
       stub_env("TURBO_TESTS2_MAX_PROCESSES" => "4")
 
@@ -523,10 +561,24 @@ RSpec.describe TurboTests::CLI do
       expect(captured_opts[:count]).to eq(2)
     end
 
+    it "lets an explicit count override a negative TURBO_TESTS2_MAX_PROCESSES" do
+      stub_env("TURBO_TESTS2_MAX_PROCESSES" => "-2")
+
+      run_cli(["--count", "6"])
+
+      expect(captured_opts[:count]).to eq(6)
+    end
+
+    it "rejects zero for TURBO_TESTS2_MAX_PROCESSES" do
+      stub_env("TURBO_TESTS2_MAX_PROCESSES" => "0")
+
+      expect { run_cli([]) }.to raise_error(OptionParser::InvalidArgument, /TURBO_TESTS2_MAX_PROCESSES.*non-zero integer/)
+    end
+
     it "rejects an invalid inherited maximum process ceiling" do
       stub_env("TURBO_TESTS2_MAX_PROCESSES" => "zero")
 
-      expect { run_cli([]) }.to raise_error(OptionParser::InvalidArgument, /TURBO_TESTS2_MAX_PROCESSES/)
+      expect { run_cli([]) }.to raise_error(OptionParser::InvalidArgument, /TURBO_TESTS2_MAX_PROCESSES.*non-zero integer/)
     end
 
     it "passes nice: true with --nice" do
