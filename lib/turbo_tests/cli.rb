@@ -244,7 +244,10 @@ module TurboTests
     end
 
     # Inclusive ceiling on the worker pool when neither --count nor --workers
-    # is passed. Explicit CLI counts always win. Two main uses:
+    # is passed. Explicit CLI counts always win. Accepts a positive integer
+    # (absolute ceiling) or a negative integer (relative offset subtracted from
+    # the default available processor count, clamped to a minimum of 1).
+    # Three main uses:
     #
     # 1. Outer orchestrators (kettle-family) budgeting a machine-wide process
     #    pool across concurrent family jobs.
@@ -253,16 +256,19 @@ module TurboTests
     #    the pool (typically 2) AND the per-worker heap (e.g. JRUBY_OPTS=
     #    "-J-Xmx1280m") to stay under runner RAM. See README
     #    "Resource-Constrained CI (JVM Engines)".
+    # 3. Local development, leaving N cores free for the machine (e.g.
+    #    TURBO_TESTS2_MAX_PROCESSES=-2 uses available CPUs - 2, at least 1).
     def max_processes_from_environment
       value = ENV.fetch("TURBO_TESTS2_MAX_PROCESSES", "").strip
       return if value.empty?
 
       count = Integer(value, 10)
       return count if count.positive?
+      return [RuntimeGroups.process_count + count, 1].max if count.negative?
 
-      raise OptionParser::InvalidArgument, "invalid TURBO_TESTS2_MAX_PROCESSES #{value.inspect}; expected a positive integer"
+      raise ArgumentError
     rescue ArgumentError
-      raise OptionParser::InvalidArgument, "invalid TURBO_TESTS2_MAX_PROCESSES #{value.inspect}; expected a positive integer"
+      raise OptionParser::InvalidArgument, "invalid TURBO_TESTS2_MAX_PROCESSES #{value.inspect}; expected a non-zero integer"
     end
 
     def parse_parallel_args(args, parallel_options)

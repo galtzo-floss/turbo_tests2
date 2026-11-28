@@ -335,11 +335,15 @@ streams from the parent process as workers report examples. Use
 worker stdout/stderr is handled. A CLI flag takes precedence over the
 environment variable.
 
-`TURBO_TESTS2_MAX_PROCESSES=N` supplies a positive inclusive process ceiling
-when neither `--count` nor `--workers` is present. This is intended for an
-outer orchestrator such as `kettle-family`; explicit CLI process counts always
-take precedence. As with `--count`, the runner also caps the actual process
-count at the number of discovered test groups.
+`TURBO_TESTS2_MAX_PROCESSES=N` supplies a non-zero integer process ceiling
+when neither `--count` nor `--workers` is present. Positive values set an
+absolute inclusive ceiling (intended for an outer orchestrator such as
+`kettle-family` or resource-constrained CI); negative values subtract from the
+default available processor count (`RuntimeGroups.process_count`, clamped to a
+minimum of `1`) — e.g. `TURBO_TESTS2_MAX_PROCESSES=-2` leaves 2 cores free for
+interactive local work. Explicit CLI process counts always take precedence, and
+as with `--count`, the runner also caps the actual process count at the number
+of discovered test groups.
 
 | Mode | Behavior |
 |------|----------|

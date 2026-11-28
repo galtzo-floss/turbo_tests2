@@ -20,6 +20,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- Support negative integer values for `TURBO_TESTS2_MAX_PROCESSES` to subtract from the default available processor count (clamped to a minimum of `1`), e.g. `TURBO_TESTS2_MAX_PROCESSES=-2` leaves 2 cores free (#64)
+
 ### Changed
 
 - [kc] kettle-jem/prepare: updated 17 project files since the last release:
