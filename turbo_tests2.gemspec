@@ -24,7 +24,7 @@ gem_version =
 Gem::Specification.new do |spec|
   spec.name = "turbo_tests2"
   spec.version = gem_version
-  spec.authors = ["Illia", "Ilya Zub", "AMHOL", "Serge Bedzhyk", "Bo Anderson", "Dmitiry Zub☀️", "mrudzki", "Sebastien Savater", "Hiroshi SHIBATA", "Gareth Jones", "Peter H. Boling", "Jeff Widman"]
+  spec.authors = ["Illia", "Ilya Zub", "AMHOL", "Serge Bedzhyk", "Bo Anderson", "Dmitiry Zub☀️", "mrudzki", "Sebastien Savater", "Hiroshi SHIBATA", "Gareth Jones", "Peter H. Boling", "Jeff Widman", "ilyazub", "David Rodriguez", "Franz Liedke", "Peter Goldstein", "Javier Julio", "Lucas Mendelowski"]
   spec.email = ["floss@galtzo.com"]
 
   spec.summary = "🚀 RSpec parallel test runner with incremental summarized output"
@@ -143,7 +143,7 @@ Gem::Specification.new do |spec|
   #       and preferably a modular one (see gemfiles/modular/*.gemfile).
 
   # Dev, Test, & Release Tasks
-  spec.add_development_dependency("kettle-dev", "~> 3.1", ">= 3.1.39")             # ruby >= 2.4
+  spec.add_development_dependency("kettle-dev", "~> 3.1", ">= 3.1.41")             # ruby >= 2.4
 
   # Security
   spec.add_development_dependency("bundler-audit", "~> 0.9.3")                      # ruby >= 2.0.0
@@ -157,8 +157,8 @@ Gem::Specification.new do |spec|
   # Testing
   # Loads version files in anonymous namespaces for coverage without constant redefinition warnings.
   spec.add_development_dependency("anonymous_loader", "~> 0.1", ">= 0.1.5")         # ruby >= 2.2.0
-  spec.add_development_dependency("appraisal2", "~> 3.2", ">= 3.2.6")               # ruby >= 1.8.7, for testing against multiple versions of dependencies
-  spec.add_development_dependency("kettle-test", "~> 2.0", ">= 2.0.31")            # ruby >= 2.4
+  spec.add_development_dependency("appraisal2", "~> 3.2", ">= 3.2.7")               # ruby >= 1.8.7, for testing against multiple versions of dependencies
+  spec.add_development_dependency("kettle-test", "~> 2.0", ">= 2.0.32")            # ruby >= 2.4
 
   # Releasing
   spec.add_development_dependency("ruby-progressbar", "~> 1.13")                    # ruby >= 0
