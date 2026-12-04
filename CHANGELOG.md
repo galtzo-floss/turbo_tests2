@@ -29,12 +29,12 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 68 project files since the last release:
+- [kc] kettle-jem/template: updated 69 project files since the last release:
   - code and tests (2)
   - configuration (1)
   - dependencies (28)
   - documentation (3)
-  - other (9)
+  - other (10)
   - workflows (25)
 
 - kettle-jem-template-20261203-002 - Updated `CODE_OF_CONDUCT.md` and README
