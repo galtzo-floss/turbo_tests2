@@ -21,7 +21,7 @@ gemspec
 gem "kettle-family", "~> 1.3", ">= 1.3.29"
 
 # Local workspace dependency wiring for *_local.gemfile overrides
-gem "nomono", "~> 1.1", ">= 1.1.19", require: false # ruby >= 3.2.0
+gem "nomono", "~> 1.1", ">= 1.1.21", require: false # ruby >= 3.2.0
 
 # Direct sibling dependencies (env-switched via GALTZO_FLOSS_DEV)
 direct_sibling_gems = %w[
@@ -40,7 +40,7 @@ if direct_sibling_gems.any? &&
   # Bootstrapping nomono here cannot rely on a plain `gem "nomono", ...` line.
   # Bundler records that dependency during Gemfile evaluation, but it does not
   # activate that exact version before the immediate `require "nomono/bundler"`.
-  nomono_activation_requirements = ["~> 1.1", ">= 1.1.19"]
+  nomono_activation_requirements = ["~> 1.1", ">= 1.1.21"]
   nomono_requirement = Gem::Requirement.new(nomono_activation_requirements)
   nomono_already_activated = Gem.loaded_specs["nomono"]
   nomono_lockfile = File.expand_path("Gemfile.lock", __dir__)
@@ -123,6 +123,9 @@ eval_gemfile "gemfiles/modular/changelog.gemfile"
 
 # Optional
 eval_gemfile "gemfiles/modular/optional.gemfile"
+
+# Performance regression guards (Duel requires Ruby 3.4 or later)
+eval_gemfile "gemfiles/modular/duel.gemfile"
 
 ### Std Lib Extracted Gems
 eval_gemfile "gemfiles/modular/x_std_libs.gemfile"

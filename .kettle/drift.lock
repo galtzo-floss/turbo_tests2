@@ -3,8 +3,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        247,
-        356
+        269,
+        378
       ]
     }
   ],
@@ -12,8 +12,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        58,
-        176
+        80,
+        198
       ]
     }
   ],
@@ -21,8 +21,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        250,
-        312
+        272,
+        334
       ]
     }
   ],
@@ -30,8 +30,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        251,
-        336
+        273,
+        358
       ]
     }
   ],
@@ -39,8 +39,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        135,
-        313
+        157,
+        335
       ]
     }
   ],
@@ -48,8 +48,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        59,
-        177
+        81,
+        199
       ]
     }
   ],
@@ -57,8 +57,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        136,
-        314
+        158,
+        336
       ]
     }
   ],
@@ -66,8 +66,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        60,
-        178
+        82,
+        200
       ]
     }
   ],
@@ -75,18 +75,9 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        61,
-        179,
-        253
-      ]
-    }
-  ],
-  "- ruby: \"ruby\"\nappraisal: \"current\"": [
-    {
-      "file": ".github/workflows/current.yml",
-      "lines": [
-        41,
-        47
+        83,
+        201,
+        275
       ]
     }
   ],
@@ -117,15 +108,6 @@
       ]
     }
   ],
-  "exec_cmd: \"kettle-test\"\nrubygems: latest": [
-    {
-      "file": ".github/workflows/current.yml",
-      "lines": [
-        44,
-        50
-      ]
-    }
-  ],
   "generator_only do\neval_gemfile \"gemfiles/modular/style.gemfile\"": [
     {
       "file": "Appraisal.root.gemfile",
@@ -147,10 +129,10 @@
   ],
   "out != \"\" { print > out }\n' \"$bundle\"": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        95,
-        124
+        91,
+        120
       ]
     }
   ],
@@ -158,8 +140,8 @@
     {
       "file": ".structuredmerge/kettle-jem.yml",
       "lines": [
-        472,
-        476
+        475,
+        479
       ]
     }
   ],
@@ -167,8 +149,8 @@
     {
       "file": ".structuredmerge/kettle-jem.yml",
       "lines": [
-        492,
-        509
+        495,
+        512
       ]
     }
   ],
@@ -176,19 +158,19 @@
     {
       "file": ".structuredmerge/kettle-jem.yml",
       "lines": [
-        471,
-        475,
-        491,
-        508
+        474,
+        478,
+        494,
+        511
       ]
     }
   ],
   "subject=\"$(openssl x509 -in \"$file\" -noout -subject 2>/dev/null || true)\"\nif [ -n \"$subject\" ] && matches \"$subject\"; then": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        103,
-        127
+        99,
+        123
       ]
     }
   ]
