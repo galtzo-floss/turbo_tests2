@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [4.0.3] - 2026-12-04
+
+- TAG: [v4.0.3][4.0.3t]
+- COVERAGE: 96.13% -- 1117/1162 lines in 12 files
+- BRANCH COVERAGE: 83.20% -- 307/369 branches in 12 files
+- 36.67% documented
+
+### Added
+
 - Support negative integer values for `TURBO_TESTS2_MAX_PROCESSES` to subtract from the default available processor count (clamped to a minimum of `1`), e.g. `TURBO_TESTS2_MAX_PROCESSES=-2` leaves 2 cores free (#64)
 
 - kettle-jem-template-20261025-001 - Duel performance regression guards: the
@@ -52,17 +71,11 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261204-001 - Documented the `autoload` library-loading
   convention and the `kettle-jem`-managed `version.rb` `require_relative` exception in `AGENTS.md`.
 
-### Deprecated
-
 ### Removed
 
 - kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
   and badges; `SECURITY.md` now directs vulnerability reports to GitHub Private
   Vulnerability Reporting.
-
-### Fixed
-
-### Security
 
 ## [4.0.2] - 2026-11-14
 
@@ -870,7 +883,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Initial release
 
-[Unreleased]: https://github.com/galtzo-floss/turbo_tests2/compare/v4.0.2...HEAD
+[Unreleased]: https://github.com/galtzo-floss/turbo_tests2/compare/v4.0.3...HEAD
+[4.0.3]: https://github.com/galtzo-floss/turbo_tests2/compare/v4.0.2...v4.0.3
+[4.0.3t]: https://github.com/galtzo-floss/turbo_tests2/releases/tag/v4.0.3
 [4.0.2]: https://github.com/galtzo-floss/turbo_tests2/compare/v4.0.1...v4.0.2
 [4.0.2t]: https://github.com/galtzo-floss/turbo_tests2/releases/tag/v4.0.2
 [4.0.1]: https://github.com/galtzo-floss/turbo_tests2/compare/v4.0.0...v4.0.1
