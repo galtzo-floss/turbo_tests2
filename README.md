@@ -11,19 +11,21 @@
 [![OpenCollective Backers][🖇osc-backers-i]][🖇osc-backers] [![OpenCollective Sponsors][🖇osc-sponsors-i]][🖇osc-sponsors] [![Sponsor Me on Github][🖇sponsor-img]][🖇sponsor] [![Liberapay Goal Progress][⛳liberapay-img]][⛳liberapay] [![Donate on PayPal][🖇paypal-img]][🖇paypal] [![Buy me a coffee][🖇buyme-small-img]][🖇buyme] [![Donate at ko-fi.com][🖇kofi-img]][🖇kofi]
 
 <!-- kettle-sponsors:shields:start -->
+
 <a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/github.svg" alt="services: GitHub"></a> <a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/healthsherpa.svg" alt="sponsor: HealthSherpa"></a> <a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/microsoft.svg" alt="compute: Microsoft"></a>
+
 <!-- kettle-sponsors:shields:end -->
 
 ## 🌻 Synopsis <a href="https://discord.gg/3qme4XHNKN"><img alt="Galtzo FLOSS Logo by Aboling0, CC BY-SA 4.0" src="https://logos.galtzo.com/assets/images/galtzo-floss/avatar-128px.svg" width="8%" align="right"/></a> <a href="https://ruby-toolbox.com"><img alt="ruby-lang Logo, Yukihiro Matsumoto, Ruby Visual Identity Team, CC BY-SA 2.5" src="https://logos.galtzo.com/assets/images/ruby-lang/avatar-128px.svg" width="8%" align="right"/></a>
 
-| Hard Fork Note                                                                                                                                                                                                                                                                                                                                              |
-|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Hard Fork Note                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | I ([@pboling](https://github.com/pboling)) discussed merging this project back into the original `turbo_tests` with [@ilyazub](https://github.com/ilyazub). Since then this project has diverged substantially (no `parallel_tests` dependency, new grouping and reporting architecture), so it is maintained as a separate gem/project, and a merge is unlikely. |
 
 `turbo_tests2` is an RSpec parallel test runner. It uses [runtime_groups](https://github.com/galtzo-floss/runtime_groups) for process counts, pid bookkeeping, file grouping, and runtime balancing, then replaces interleaved worker output with incremental summarized RSpec reporting. Source code of this gem is based on [Discourse](https://github.com/discourse/discourse/blob/6b9784cf8a18636bce281a7e4d18e65a0cbc6290/lib/turbo_tests.rb) and [RubyGems](https://github.com/rubygems/rubygems/tree/390335ceb351668cd433bd5bb9823dd021f82533/bundler/tool) work in this area. As of v4.0.0 the `parallel_tests` dependency is gone; the CLI keeps compatibility with the `parallel_tests` grouping surface documented below.
 The project namespace remains `TurboTests`; the published gem and executable are `turbo_tests2`.
 
-Incremental summarized output doesn't [fit the vision](https://github.com/grosser/parallel_tests/issues/708) of the `parallel_tests` author, and [RSpec doesn't support built-in parallel testing yet](https://github.com/rspec/rspec-rails/issues/2104#issuecomment-658474900). Both issues remain open. Even if they are resolved, this gem is no longer just an output wrapper: it has dropped the `parallel_tests` dependency (v4.0.0) and owns its own runtime-based grouping, worker output modes, stall watchdog, live progress events, and SimpleCov/Rake integration. It targets RSpec only, not every framework supported by `parallel_tests`. It would only become unnecessary if RSpec itself (or Rails' built-in parallel testing) gained equivalent incremental summarized output, runtime-balanced grouping, and these operational features.
+Incremental summarized output doesn't [fit the vision](https://github.com/grosser/parallel_tests/issues/708) of the `parallel_tests` author, and [RSpec doesn't support built-in parallel testing yet](https://github.com/rspec/rspec-rails/issues/2104#issuecomment-658474900). Both issues remain open. Even if they are resolved, this gem is no longer just an output wrapper: it has dropped the `parallel_tests` dependency (v4.0.0) and owns its own runtime-based grouping, worker output modes, stall watchdog, live progress events, and SimpleCov/Rake integration. It targets RSpec only, not every framework supported by `parallel_tests`. It would only become unnecessary if RSpec itself gained equivalent incremental summarized output, runtime-balanced grouping, and these operational features.
 
 ### Runtime and Platform Support
 
@@ -36,15 +38,15 @@ work in an untested environment:
 - **Unsupported**: the engine/platform combination is not covered by CI and is
   not a project compatibility claim.
 
-| Ruby engine/version | Linux | macOS | Windows | Notes |
-|---------------------|-------|-------|---------|-------|
-| MRI 2.4-3.4 | Parallel support | Unsupported | Unsupported | Versioned Ruby workflows run on Linux. |
-| MRI current | Parallel support | Parallel support | Parallel support | Current Ruby workflow covers all three platforms. |
-| MRI head | Parallel support | Unsupported | Unsupported | CI is allowed to fail while Ruby is in development. |
-| JRuby 9.2-9.4 | Parallel support | Unsupported | Unsupported | Versioned JRuby workflows run on Linux. |
-| JRuby 10.0/current/head | Parallel support | Unsupported | Unsupported | Experimental/current and head jobs are non-blocking in CI. |
-| TruffleRuby 23.1 | Parallel support | Unsupported | Unsupported | Experimental. |
-| TruffleRuby 24.2/25.0/33.0/current | Parallel support | Unsupported | Unsupported | Linux workflows run the suite with parallel workers. |
+| Ruby engine/version                | Linux            | macOS            | Windows          | Notes                                                      |
+| ---------------------------------- | ---------------- | ---------------- | ---------------- | ---------------------------------------------------------- |
+| MRI 2.4-3.4                        | Parallel support | Unsupported      | Unsupported      | Versioned Ruby workflows run on Linux.                     |
+| MRI current                        | Parallel support | Parallel support | Parallel support | Current Ruby workflow covers all three platforms.          |
+| MRI head                           | Parallel support | Unsupported      | Unsupported      | CI is allowed to fail while Ruby is in development.        |
+| JRuby 9.2-9.4                      | Parallel support | Unsupported      | Unsupported      | Versioned JRuby workflows run on Linux.                    |
+| JRuby 10.0/current/head            | Parallel support | Unsupported      | Unsupported      | Experimental/current and head jobs are non-blocking in CI. |
+| TruffleRuby 23.1                   | Parallel support | Unsupported      | Unsupported      | Experimental.                                              |
+| TruffleRuby 24.2/25.0/33.0/current | Parallel support | Unsupported      | Unsupported      | Linux workflows run the suite with parallel workers.       |
 
 The Windows current-Ruby job runs in parallel, but runtime-log recording is
 disabled there because the runtime logger needs file locking that Windows does
@@ -229,30 +231,30 @@ provided.
 
 ### Supported `parallel_tests` Options
 
-| `parallel_tests` option | Status | `turbo_tests2` equivalent | Notes |
-|-------------------------|--------|---------------------------|-------|
-| `-n`, `--count PROCESSES` | Supported natively | `-n`, `--count`; `-w`, `--workers` aliases | Parsed as a `turbo_tests2` option before any `--` separator. |
-| `-p`, `--pattern PATTERN` | Supported | `--pattern PATTERN` | May be supplied before or after `--`; mapped to `parallel_tests` file discovery. |
-| `--exclude-pattern PATTERN` | Supported | `--exclude-pattern PATTERN` | May be supplied before or after `--`; mapped to `parallel_tests` file discovery. |
-| `--only-group GROUP_INDEX[,GROUP_INDEX]` | Supported | `--only-group GROUP_INDEX[,GROUP_INDEX]` | May be supplied before or after `--`; uses 1-based `parallel_tests` group indexes. |
-| `--group-by runtime` | Supported | `--group-by runtime` | May be supplied before or after `--`; uses runtime-log grouping. |
-| `--group-by filesize` | Supported | `--group-by filesize` | May be supplied before or after `--`; groups by file size. |
-| `--group-by found` | Supported | `--group-by found` | May be supplied before or after `--`; keeps discovered file order. |
-| `--allowed-missing PERCENT` | Supported | `--allowed-missing PERCENT` | May be supplied before or after `--`; validates `0..100`. |
-| `--unknown-runtime SECONDS` | Supported | `--unknown-runtime SECONDS` | May be supplied before or after `--`; validates finite non-negative seconds. |
-| `--runtime-log PATH` | Supported natively | `--runtime-log FILE` | Parsed as a `turbo_tests2` option before any `--` separator. |
-| `--nice` | Supported natively | `--nice` | Parsed as a `turbo_tests2` option before any `--` separator. |
-| `--fail-fast` | Supported natively | `--fail-fast[=N]` | Uses `turbo_tests2` fail-fast handling and RSpec worker arguments. |
-| `--verbose` | Supported natively | `-v`, `--verbose` | Enables `turbo_tests2` verbose output. |
-| `--test-options`, `-o` | Not supported as pass-through | Use `turbo_tests2` RSpec-facing flags | `turbo_tests2` exposes selected RSpec options directly, such as `--seed`, `--order`, `--no-random`, `--tag`, `--format`, and `--out`. |
-| `--group-by default`, `steps`, `scenarios` | Not supported | None | `turbo_tests2` targets RSpec file grouping, not every `parallel_tests` framework mode. |
-| `--single`, `--isolate`, `--isolate-n` | Not supported | None | No first-class mapping yet. |
-| `--specify-groups` | Not supported | None | No first-class mapping yet. |
-| `-m`, `--multiply-processes` | Not supported | None | Use an explicit `-n`/`--count` value. |
-| `-e`, `--exec`, `--exec-args`, `--non-parallel` | Not supported | None | `turbo_tests2` runs RSpec workers, not arbitrary command groups. |
-| `--suffix`, `--type`, `--ignore-tags` | Not supported | None | `turbo_tests2` currently targets RSpec. |
-| `--serialize-stdout`, `--prefix-output-with-test-env-number`, `--combine-stderr`, `--quiet`, `--verbose-command`, `--verbose-process-command`, `--verbose-rerun-command` | Not supported | None | `turbo_tests2` owns worker output collection and formatter reporting. |
-| `--no-symlinks`, `--allow-duplicates`, `--first-is-1`, `--highest-exit-status`, `--failure-exit-code`, `--test-file-limit` | Not supported | None | These need explicit design and tests before they can be accepted. |
+| `parallel_tests` option                                                                                                                                                  | Status                        | `turbo_tests2` equivalent                  | Notes                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `-n`, `--count PROCESSES`                                                                                                                                                | Supported natively            | `-n`, `--count`; `-w`, `--workers` aliases | Parsed as a `turbo_tests2` option before any `--` separator.                                                                          |
+| `-p`, `--pattern PATTERN`                                                                                                                                                | Supported                     | `--pattern PATTERN`                        | May be supplied before or after `--`; mapped to `parallel_tests` file discovery.                                                      |
+| `--exclude-pattern PATTERN`                                                                                                                                              | Supported                     | `--exclude-pattern PATTERN`                | May be supplied before or after `--`; mapped to `parallel_tests` file discovery.                                                      |
+| `--only-group GROUP_INDEX[,GROUP_INDEX]`                                                                                                                                 | Supported                     | `--only-group GROUP_INDEX[,GROUP_INDEX]`   | May be supplied before or after `--`; uses 1-based `parallel_tests` group indexes.                                                    |
+| `--group-by runtime`                                                                                                                                                     | Supported                     | `--group-by runtime`                       | May be supplied before or after `--`; uses runtime-log grouping.                                                                      |
+| `--group-by filesize`                                                                                                                                                    | Supported                     | `--group-by filesize`                      | May be supplied before or after `--`; groups by file size.                                                                            |
+| `--group-by found`                                                                                                                                                       | Supported                     | `--group-by found`                         | May be supplied before or after `--`; keeps discovered file order.                                                                    |
+| `--allowed-missing PERCENT`                                                                                                                                              | Supported                     | `--allowed-missing PERCENT`                | May be supplied before or after `--`; validates `0..100`.                                                                             |
+| `--unknown-runtime SECONDS`                                                                                                                                              | Supported                     | `--unknown-runtime SECONDS`                | May be supplied before or after `--`; validates finite non-negative seconds.                                                          |
+| `--runtime-log PATH`                                                                                                                                                     | Supported natively            | `--runtime-log FILE`                       | Parsed as a `turbo_tests2` option before any `--` separator.                                                                          |
+| `--nice`                                                                                                                                                                 | Supported natively            | `--nice`                                   | Parsed as a `turbo_tests2` option before any `--` separator.                                                                          |
+| `--fail-fast`                                                                                                                                                            | Supported natively            | `--fail-fast[=N]`                          | Uses `turbo_tests2` fail-fast handling and RSpec worker arguments.                                                                    |
+| `--verbose`                                                                                                                                                              | Supported natively            | `-v`, `--verbose`                          | Enables `turbo_tests2` verbose output.                                                                                                |
+| `--test-options`, `-o`                                                                                                                                                   | Not supported as pass-through | Use `turbo_tests2` RSpec-facing flags      | `turbo_tests2` exposes selected RSpec options directly, such as `--seed`, `--order`, `--no-random`, `--tag`, `--format`, and `--out`. |
+| `--group-by default`, `steps`, `scenarios`                                                                                                                               | Not supported                 | None                                       | `turbo_tests2` targets RSpec file grouping, not every `parallel_tests` framework mode.                                                |
+| `--single`, `--isolate`, `--isolate-n`                                                                                                                                   | Not supported                 | None                                       | No first-class mapping yet.                                                                                                           |
+| `--specify-groups`                                                                                                                                                       | Not supported                 | None                                       | No first-class mapping yet.                                                                                                           |
+| `-m`, `--multiply-processes`                                                                                                                                             | Not supported                 | None                                       | Use an explicit `-n`/`--count` value.                                                                                                 |
+| `-e`, `--exec`, `--exec-args`, `--non-parallel`                                                                                                                          | Not supported                 | None                                       | `turbo_tests2` runs RSpec workers, not arbitrary command groups.                                                                      |
+| `--suffix`, `--type`, `--ignore-tags`                                                                                                                                    | Not supported                 | None                                       | `turbo_tests2` currently targets RSpec.                                                                                               |
+| `--serialize-stdout`, `--prefix-output-with-test-env-number`, `--combine-stderr`, `--quiet`, `--verbose-command`, `--verbose-process-command`, `--verbose-rerun-command` | Not supported                 | None                                       | `turbo_tests2` owns worker output collection and formatter reporting.                                                                 |
+| `--no-symlinks`, `--allow-duplicates`, `--first-is-1`, `--highest-exit-status`, `--failure-exit-code`, `--test-file-limit`                                               | Not supported                 | None                                       | These need explicit design and tests before they can be accepted.                                                                     |
 
 ### Worker Output Modes
 
@@ -273,12 +275,12 @@ interactive local work. Explicit CLI process counts always take precedence, and
 as with `--count`, the runner also caps the actual process count at the number
 of discovered test groups.
 
-| Mode | Behavior |
-|------|----------|
+| Mode       | Behavior                                                                                                                                  |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `warnings` | Default. Buffer raw worker output, print warning/deprecation lines after successful runs, and print full buffered raw output on failures. |
-| `stream` | Stream raw worker stdout/stderr immediately without enabling verbose command logging. Buffered output is not replayed at the end. |
-| `buffered` | Buffer raw worker output and print all buffered output after the run completes. |
-| `quiet` | Suppress raw worker output on successful runs. Failed runs still print buffered raw output. |
+| `stream`   | Stream raw worker stdout/stderr immediately without enabling verbose command logging. Buffered output is not replayed at the end.         |
+| `buffered` | Buffer raw worker output and print all buffered output after the run completes.                                                           |
+| `quiet`    | Suppress raw worker output on successful runs. Failed runs still print buffered raw output.                                               |
 
 Known coverage formatter chatter remains collapsed into the concise coverage
 summary.
@@ -393,15 +395,15 @@ one JSON object per line, to stdout. It never emits one event per example.
 {"kind":"failure","source":"turbo_tests2","examples":57,"failures":1,"pending":0,"elapsed":4.02,"location":"./spec/a_spec.rb:3","description":"A fails","type":"test_progress","event_version":1}
 ```
 
-| Field | Meaning |
-| --- | --- |
-| `type` | always `test_progress` |
-| `event_version` | `1` |
-| `kind` | `tick` (throttled, at most 1/s), `failure` (immediate, one per failed example), `final` (once, at end) |
-| `source` | `turbo_tests2` (the `kettle-test` formatter emits `kettle-test`) |
-| `examples`, `failures`, `pending` | running totals across all workers |
-| `elapsed` | seconds since the run started (float) |
-| `location`, `description` | `failure` only: example location and full description |
+| Field                             | Meaning                                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `type`                            | always `test_progress`                                                                                 |
+| `event_version`                   | `1`                                                                                                    |
+| `kind`                            | `tick` (throttled, at most 1/s), `failure` (immediate, one per failed example), `final` (once, at end) |
+| `source`                          | `turbo_tests2` (the `kettle-test` formatter emits `kettle-test`)                                       |
+| `examples`, `failures`, `pending` | running totals across all workers                                                                      |
+| `elapsed`                         | seconds since the run started (float)                                                                  |
+| `location`, `description`         | `failure` only: example location and full description                                                  |
 
 `KETTLE_TEST_EVENTS_INTERVAL` (seconds, default `1`) tunes the tick throttle. Each event is
 preceded by a newline so it starts on its own line even amid progress dots.
@@ -501,7 +503,9 @@ Support us with a monthly donation and help us continue our activities. [[Become
 NOTE: [kettle-readme-backers][kettle-readme-backers] updates this list every day, automatically.
 
 <!-- OPENCOLLECTIVE-INDIVIDUALS:START -->
+
 No backers yet. Be the first!
+
 <!-- OPENCOLLECTIVE-INDIVIDUALS:END -->
 
 ### Open Collective for Organizations
@@ -511,7 +515,9 @@ Become a sponsor and get your logo on our README on GitHub with a link to your s
 NOTE: [kettle-readme-backers][kettle-readme-backers] updates this list every day, automatically.
 
 <!-- OPENCOLLECTIVE-ORGANIZATIONS:START -->
+
 No sponsors yet. Be the first!
+
 <!-- OPENCOLLECTIVE-ORGANIZATIONS:END -->
 
 [kettle-readme-backers]: https://github.com/galtzo-floss/turbo_tests2/blob/main/bin/kettle-readme-backers
@@ -533,9 +539,11 @@ To join the community or get help, use the RubyForum or Discord. You can send su
 ## 🏢 Corporate Sponsorship
 
 <!-- kettle-sponsors:cards:start -->
+
 <a href="https://github.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/github.svg"><img src="https://logos.galtzo.com/assets/images/sponsors/github.svg" align="top" alt="Sponsor: GitHub - Copilot Max"></picture></a> <a href="https://healthsherpa.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/healthsherpa.svg"><img src="https://logos.galtzo.com/assets/images/sponsors/healthsherpa.svg" align="top" alt="Sponsor: HealthSherpa - GitHub Sponsors =&gt; @pboling (maintainer)"></picture></a> <a href="https://opensource.microsoft.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/microsoft.svg"><img src="https://logos.galtzo.com/assets/images/sponsors/microsoft.svg" align="top" alt="Sponsor: Microsoft - Azure compute resources"></picture></a>
 
 <sub>Create sponsorship badges for your project with [kettle-sponsors](https://github.com/kettle-dev/kettle-sponsors).</sub>
+
 <!-- kettle-sponsors:cards:end -->
 
 **If you're working in a company that's making significant use of galtzo-floss tools we'd
@@ -543,20 +551,20 @@ appreciate it if you suggest to your company to become a galtzo-floss sponsor.**
 
 ## 💡 Info you can shake a stick at
 
-| Tokens to Remember | [![Gem name][⛳️name-img]][⛳️gem-name] [![Gem namespace][⛳️namespace-img]][⛳️gem-namespace] |
-|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Works with JRuby | [![JRuby 10.0 Compat][💎jruby-10.0i]][🚎jruby-10.0-wf] [![JRuby current Compat][💎jruby-c-i]][🚎10-j-wf] [![JRuby HEAD Compat][💎jruby-headi]][🚎3-hd-wf]|
-| Works with Truffle Ruby | [![Truffle Ruby 33.0 Compat][💎truby-33.0i]][🚎truby-33.0-wf] [![Truffle Ruby current Compat][💎truby-c-i]][🚎9-t-wf]|
-| Works with MRI Ruby 4 | [![Ruby current Compat][💎ruby-c-i]][🚎11-c-wf] [![Ruby HEAD Compat][💎ruby-headi]][🚎3-hd-wf]|
-| Works with MRI Ruby 3 | [![Ruby 3.0 Compat][💎ruby-3.0i]][🚎ruby-3.0-wf] [![Ruby 3.1 Compat][💎ruby-3.1i]][🚎ruby-3.1-wf] [![Ruby 3.2 Compat][💎ruby-3.2i]][🚎ruby-3.2-wf] [![Ruby 3.3 Compat][💎ruby-3.3i]][🚎ruby-3.3-wf] [![Ruby 3.4 Compat][💎ruby-3.4i]][🚎ruby-3.4-wf]|
-| Works with MRI Ruby 2 | [![Ruby 2.4 Compat][💎ruby-2.4i]][🚎ruby-2.4-wf] [![Ruby 2.5 Compat][💎ruby-2.5i]][🚎ruby-2.5-wf] [![Ruby 2.6 Compat][💎ruby-2.6i]][🚎ruby-2.6-wf] [![Ruby 2.7 Compat][💎ruby-2.7i]][🚎ruby-2.7-wf]|
-| Support & Community | [![Join Me on Daily.dev's RubyFriends][✉️ruby-friends-img]][✉️ruby-friends] [![Get help from RubyForum][✉️ruby-forum-img]][✉️ruby-forum] [![Live Chat on Discord][✉️discord-invite-img-ftb]][✉️discord-invite] [![Get help from me on Upwork][👨🏼‍🏫expsup-upwork-img]][👨🏼‍🏫expsup-upwork] [![Get help from me on Codementor][👨🏼‍🏫expsup-codementor-img]][👨🏼‍🏫expsup-codementor] |
-| Source | [![Source on GitLab.com][📜src-gl-img]][📜src-gl] [![Source on CodeBerg.org][📜src-cb-img]][📜src-cb] [![Source on GitHub.com][📜src-gh-img]][📜src-gh] [![The best SHA: dQw4w9WgXcQ!][🧮kloc-img]][🧮kloc] |
-| Documentation | [![Current release on RubyDoc.info][📜docs-cr-rd-img]][🚎yard-current] [![YARD on Galtzo.com][📜docs-head-rd-img]][🚎yard-head] [![Maintainer Blog][🚂maint-blog-img]][🚂maint-blog] [![GitLab Wiki][📜gl-wiki-img]][📜gl-wiki] [![GitHub Wiki][📜gh-wiki-img]][📜gh-wiki] |
-| Compliance | [![License: MIT][📄license-img]][📄license] [![Apache license compatibility: Category A][📄license-compat-img]][📄license-compat] [![📄ilo-declaration-img]][📄ilo-declaration] [![Security Policy][🔐security-img]][🔐security] [![Contributor Covenant 3.0][🪇conduct-img]][🪇conduct] [![SemVer 2.0.0][📌semver-img]][📌semver] |
-| Style | [![Enforced Code Style Linter][💎rlts-img]][💎rlts] [![Keep-A-Changelog 1.0.0][📗keep-changelog-img]][📗keep-changelog] [![Gitmoji Commits][📌gitmoji-img]][📌gitmoji] [![Compatibility appraised by: appraisal2][💎appraisal2-img]][💎appraisal2] |
-| Maintainer 🎖️ | [![Follow Me on LinkedIn][💖🖇linkedin-img]][💖🖇linkedin] [![Follow Me on Ruby.Social][💖🐘ruby-mast-img]][💖🐘ruby-mast] [![Follow Me on Bluesky][💖🦋bluesky-img]][💖🦋bluesky] [![Contact Maintainer][🚂maint-contact-img]][🚂maint-contact] [![My technical writing][💖💁🏼‍♂️devto-img]][💖💁🏼‍♂️devto] |
-| `...` 💖 | [![Find Me on WellFound:][💖✌️wellfound-img]][💖✌️wellfound] [![Find Me on CrunchBase][💖💲crunchbase-img]][💖💲crunchbase] [![My LinkTree][💖🌳linktree-img]][💖🌳linktree] [![More About Me][💖💁🏼‍♂️aboutme-img]][💖💁🏼‍♂️aboutme] [🧊][💖🧊berg] [🐙][💖🐙hub] [🛖][💖🛖hut] [🧪][💖🧪lab] |
+| Tokens to Remember      | [![Gem name][⛳️name-img]][⛳️gem-name] [![Gem namespace][⛳️namespace-img]][⛳️gem-namespace]                                                                                                                                                                                                                                                                             |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Works with JRuby        | [![JRuby 10.0 Compat][💎jruby-10.0i]][🚎jruby-10.0-wf] [![JRuby current Compat][💎jruby-c-i]][🚎10-j-wf] [![JRuby HEAD Compat][💎jruby-headi]][🚎3-hd-wf]                                                                                                                                                                                                              |
+| Works with Truffle Ruby | [![Truffle Ruby 33.0 Compat][💎truby-33.0i]][🚎truby-33.0-wf] [![Truffle Ruby current Compat][💎truby-c-i]][🚎9-t-wf]                                                                                                                                                                                                                                                  |
+| Works with MRI Ruby 4   | [![Ruby current Compat][💎ruby-c-i]][🚎11-c-wf] [![Ruby HEAD Compat][💎ruby-headi]][🚎3-hd-wf]                                                                                                                                                                                                                                                                         |
+| Works with MRI Ruby 3   | [![Ruby 3.0 Compat][💎ruby-3.0i]][🚎ruby-3.0-wf] [![Ruby 3.1 Compat][💎ruby-3.1i]][🚎ruby-3.1-wf] [![Ruby 3.2 Compat][💎ruby-3.2i]][🚎ruby-3.2-wf] [![Ruby 3.3 Compat][💎ruby-3.3i]][🚎ruby-3.3-wf] [![Ruby 3.4 Compat][💎ruby-3.4i]][🚎ruby-3.4-wf]                                                                                                                   |
+| Works with MRI Ruby 2   | [![Ruby 2.4 Compat][💎ruby-2.4i]][🚎ruby-2.4-wf] [![Ruby 2.5 Compat][💎ruby-2.5i]][🚎ruby-2.5-wf] [![Ruby 2.6 Compat][💎ruby-2.6i]][🚎ruby-2.6-wf] [![Ruby 2.7 Compat][💎ruby-2.7i]][🚎ruby-2.7-wf]                                                                                                                                                                    |
+| Support & Community     | [![Join Me on Daily.dev's RubyFriends][✉️ruby-friends-img]][✉️ruby-friends] [![Get help from RubyForum][✉️ruby-forum-img]][✉️ruby-forum] [![Live Chat on Discord][✉️discord-invite-img-ftb]][✉️discord-invite] [![Get help from me on Upwork][👨🏼‍🏫expsup-upwork-img]][👨🏼‍🏫expsup-upwork] [![Get help from me on Codementor][👨🏼‍🏫expsup-codementor-img]][👨🏼‍🏫expsup-codementor] |
+| Source                  | [![Source on GitLab.com][📜src-gl-img]][📜src-gl] [![Source on CodeBerg.org][📜src-cb-img]][📜src-cb] [![Source on GitHub.com][📜src-gh-img]][📜src-gh] [![The best SHA: dQw4w9WgXcQ!][🧮kloc-img]][🧮kloc]                                                                                                                                                            |
+| Documentation           | [![Current release on RubyDoc.info][📜docs-cr-rd-img]][🚎yard-current] [![YARD on Galtzo.com][📜docs-head-rd-img]][🚎yard-head] [![Maintainer Blog][🚂maint-blog-img]][🚂maint-blog] [![GitLab Wiki][📜gl-wiki-img]][📜gl-wiki] [![GitHub Wiki][📜gh-wiki-img]][📜gh-wiki]                                                                                             |
+| Compliance              | [![License: MIT][📄license-img]][📄license] [![Apache license compatibility: Category A][📄license-compat-img]][📄license-compat] [![📄ilo-declaration-img]][📄ilo-declaration] [![Security Policy][🔐security-img]][🔐security] [![Contributor Covenant 3.0][🪇conduct-img]][🪇conduct] [![SemVer 2.0.0][📌semver-img]][📌semver]                                     |
+| Style                   | [![Enforced Code Style Linter][💎rlts-img]][💎rlts] [![Keep-A-Changelog 1.0.0][📗keep-changelog-img]][📗keep-changelog] [![Gitmoji Commits][📌gitmoji-img]][📌gitmoji] [![Compatibility appraised by: appraisal2][💎appraisal2-img]][💎appraisal2]                                                                                                                     |
+| Maintainer 🎖️           | [![Follow Me on LinkedIn][💖🖇linkedin-img]][💖🖇linkedin] [![Follow Me on Ruby.Social][💖🐘ruby-mast-img]][💖🐘ruby-mast] [![Follow Me on Bluesky][💖🦋bluesky-img]][💖🦋bluesky] [![Contact Maintainer][🚂maint-contact-img]][🚂maint-contact] [![My technical writing][💖💁🏼‍♂️devto-img]][💖💁🏼‍♂️devto]                                                                   |
+| `...` 💖                | [![Find Me on WellFound:][💖✌️wellfound-img]][💖✌️wellfound] [![Find Me on CrunchBase][💖💲crunchbase-img]][💖💲crunchbase] [![My LinkTree][💖🌳linktree-img]][💖🌳linktree] [![More About Me][💖💁🏼‍♂️aboutme-img]][💖💁🏼‍♂️aboutme] [🧊][💖🧊berg] [🐙][💖🐙hub] [🛖][💖🛖hut] [🧪][💖🧪lab]                                                                                 |
 
 ### Compatibility
 
@@ -574,15 +582,15 @@ The _amazing_ test matrix is powered by the kettle-dev stack.
 <details markdown="1">
 <summary>How kettle-dev manages complexity in tests</summary>
 
-| Gem | Source | Role | Total downloads |
-|-----|--------|------|---------------------|
-| [appraisal2](https://clickgems.clickhouse.com/dashboard/appraisal2) | [GitHub](https://github.com/appraisal-rb/appraisal2) | multi-dependency Appraisal matrix generation | [![Total downloads for appraisal2](https://img.shields.io/gem/dt/appraisal2.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/appraisal2) |
-| [appraisal2-rubocop](https://clickgems.clickhouse.com/dashboard/appraisal2-rubocop) | [GitHub](https://github.com/appraisal-rb/appraisal2-rubocop) | RuboCop Appraisal generator integration | [![Total downloads for appraisal2-rubocop](https://img.shields.io/gem/dt/appraisal2-rubocop.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/appraisal2-rubocop) |
-| [kettle-dev](https://clickgems.clickhouse.com/dashboard/kettle-dev) | [GitHub](https://github.com/kettle-dev/kettle-dev) | development, release, and CI workflow tooling | [![Total downloads for kettle-dev](https://img.shields.io/gem/dt/kettle-dev.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/kettle-dev) |
-| [kettle-jem](https://clickgems.clickhouse.com/dashboard/kettle-jem) | [GitHub](https://github.com/kettle-dev/kettle-jem) | Appraisals & CI workflow templates | [![Total downloads for kettle-jem](https://img.shields.io/gem/dt/kettle-jem.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/kettle-jem) |
-| [kettle-soup-cover](https://clickgems.clickhouse.com/dashboard/kettle-soup-cover) | [GitHub](https://github.com/kettle-dev/kettle-soup-cover) | SimpleCov coverage policy and reporting | [![Total downloads for kettle-soup-cover](https://img.shields.io/gem/dt/kettle-soup-cover.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/kettle-soup-cover) |
-| [kettle-test](https://clickgems.clickhouse.com/dashboard/kettle-test) | [GitHub](https://github.com/kettle-dev/kettle-test) | standard test runner and coverage harness | [![Total downloads for kettle-test](https://img.shields.io/gem/dt/kettle-test.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/kettle-test) |
-| [rubocop-lts](https://clickgems.clickhouse.com/dashboard/rubocop-lts) | [GitHub](https://github.com/rubocop-lts/rubocop-lts) | Ruby-version-aware linting | [![Total downloads for rubocop-lts](https://img.shields.io/gem/dt/rubocop-lts.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/rubocop-lts) |
+| Gem                                                                                 | Source                                                       | Role                                          | Total downloads                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [appraisal2](https://clickgems.clickhouse.com/dashboard/appraisal2)                 | [GitHub](https://github.com/appraisal-rb/appraisal2)         | multi-dependency Appraisal matrix generation  | [![Total downloads for appraisal2](https://img.shields.io/gem/dt/appraisal2.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/appraisal2)                         |
+| [appraisal2-rubocop](https://clickgems.clickhouse.com/dashboard/appraisal2-rubocop) | [GitHub](https://github.com/appraisal-rb/appraisal2-rubocop) | RuboCop Appraisal generator integration       | [![Total downloads for appraisal2-rubocop](https://img.shields.io/gem/dt/appraisal2-rubocop.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/appraisal2-rubocop) |
+| [kettle-dev](https://clickgems.clickhouse.com/dashboard/kettle-dev)                 | [GitHub](https://github.com/kettle-dev/kettle-dev)           | development, release, and CI workflow tooling | [![Total downloads for kettle-dev](https://img.shields.io/gem/dt/kettle-dev.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/kettle-dev)                         |
+| [kettle-jem](https://clickgems.clickhouse.com/dashboard/kettle-jem)                 | [GitHub](https://github.com/kettle-dev/kettle-jem)           | Appraisals & CI workflow templates            | [![Total downloads for kettle-jem](https://img.shields.io/gem/dt/kettle-jem.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/kettle-jem)                         |
+| [kettle-soup-cover](https://clickgems.clickhouse.com/dashboard/kettle-soup-cover)   | [GitHub](https://github.com/kettle-dev/kettle-soup-cover)    | SimpleCov coverage policy and reporting       | [![Total downloads for kettle-soup-cover](https://img.shields.io/gem/dt/kettle-soup-cover.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/kettle-soup-cover)    |
+| [kettle-test](https://clickgems.clickhouse.com/dashboard/kettle-test)               | [GitHub](https://github.com/kettle-dev/kettle-test)          | standard test runner and coverage harness     | [![Total downloads for kettle-test](https://img.shields.io/gem/dt/kettle-test.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/kettle-test)                      |
+| [rubocop-lts](https://clickgems.clickhouse.com/dashboard/rubocop-lts)               | [GitHub](https://github.com/rubocop-lts/rubocop-lts)         | Ruby-version-aware linting                    | [![Total downloads for rubocop-lts](https://img.shields.io/gem/dt/rubocop-lts.svg?style=flat-square)](https://clickgems.clickhouse.com/dashboard/rubocop-lts)                      |
 
 </details>
 
@@ -591,11 +599,11 @@ The _amazing_ test matrix is powered by the kettle-dev stack.
 <details markdown="1">
  <summary>Find this repo on federated forges (Coming soon!)</summary>
 
-| Federated [DVCS][💎d-in-dvcs] Repository | Status | Issues | PRs | Wiki | CI |
-|-------------------------------------------------|-------------------------------------------|-------------------|------------------|-----------------|----------------|
-| 🧪 [galtzo-floss/turbo_tests2 on GitLab][📜src-gl] | The Truth | [💚][🤝gl-issues] | [💚][🤝gl-pulls] | [💚][📜gl-wiki] | 🐭 Tiny Matrix |
-| 🧊 [galtzo-floss/turbo_tests2 on CodeBerg][📜src-cb] | An Ethical Mirror ([Donate][🤝cb-donate]) | [💚][🤝cb-issues] | [💚][🤝cb-pulls] | ➖ | ⭕️ No Matrix |
-| 🐙 [galtzo-floss/turbo_tests2 on GitHub][📜src-gh] | Another Mirror | [💚][🤝gh-issues] | [💚][🤝gh-pulls] | [💚][📜gh-wiki] | 💯 Full Matrix |
+| Federated [DVCS][💎d-in-dvcs] Repository             | Status                                    | Issues            | PRs              | Wiki            | CI             |
+| ---------------------------------------------------- | ----------------------------------------- | ----------------- | ---------------- | --------------- | -------------- |
+| 🧪 [galtzo-floss/turbo_tests2 on GitLab][📜src-gl]   | The Truth                                 | [💚][🤝gl-issues] | [💚][🤝gl-pulls] | [💚][📜gl-wiki] | 🐭 Tiny Matrix |
+| 🧊 [galtzo-floss/turbo_tests2 on CodeBerg][📜src-cb] | An Ethical Mirror ([Donate][🤝cb-donate]) | [💚][🤝cb-issues] | [💚][🤝cb-pulls] | ➖              | ⭕️ No Matrix   |
+| 🐙 [galtzo-floss/turbo_tests2 on GitHub][📜src-gh]   | Another Mirror                            | [💚][🤝gh-issues] | [💚][🤝gh-pulls] | [💚][📜gh-wiki] | 💯 Full Matrix |
 
 </details>
 
@@ -767,7 +775,6 @@ Thanks for RTFM. ☺️
 [✉️ruby-forum-top-img]: https://img.shields.io/discourse/topics?server=https%3A%2F%2Fwww.rubyforum.org&style=flat&logo=discourse&label=Ruby%20Users%20Forum
 [✉️ruby-forum-img]: https://img.shields.io/discourse/topics?server=https%3A%2F%2Fwww.rubyforum.org&style=for-the-badge&logo=discourse&label=Ruby%20Users%20Forum
 [✉️ruby-forum]: https://www.rubyforum.org/tag/turbo-tests2
-
 [✇bundle-group-pattern]: https://gist.github.com/pboling/4564780
 [⛳️gem-namespace]: https://github.com/galtzo-floss/turbo_tests2
 [⛳️namespace-img]: https://img.shields.io/badge/namespace-TurboTests-3C2D2D.svg?style=square&logo=ruby&logoColor=white
@@ -911,7 +918,6 @@ Thanks for RTFM. ☺️
 [📄license-img]: https://img.shields.io/badge/License-MIT-259D6C.svg
 [📄license-compat]: https://www.apache.org/legal/resolved.html#category-a
 [📄license-compat-img]: https://img.shields.io/badge/Apache_Compatible:_Category_A-%E2%9C%93-259D6C.svg?style=flat&logo=Apache
-
 [⚔️duel]: https://github.com/sferik/duel-ruby
 [⚔️duel-img]: https://raw.githubusercontent.com/sferik/duel-ruby/main/assets/badge.svg
 [📄ilo-declaration]: https://www.ilo.org/declaration/lang--en/index.htm
@@ -927,12 +933,14 @@ Thanks for RTFM. ☺️
 [💎d-in-dvcs]: https://railsbling.com/posts/dvcs/put_the_d_in_dvcs/
 
 <!-- kettle-jem:metadata:start -->
-| Field | Value |
-|---|---|
-| Package | turbo_tests2 |
-| Description | 🚀 turbo_tests2` is an RSpec parallel test runner. It uses runtime_groups for process counts, pid bookkeeping, file grouping, and runtime balancing, and replaces interleaved worker output with incremental summarized RSpec reporting. Source code of `turbo_test2` gem is based on Discourse and Rubygems work in this area (see README.md). |
-| Homepage | https://github.com/galtzo-floss/turbo_tests2 |
-| Source | https://github.com/galtzo-floss/turbo_tests2 |
-| License | `MIT` |
-| Funding | https://github.com/sponsors/pboling, https://ko-fi.com/pboling, https://liberapay.com/pboling/donate, https://opencollective.com/galtzo-floss, https://thanks.dev/u/gh/pboling, https://www.buymeacoffee.com/pboling |
+
+| Field       | Value                                                                                                                                                                                                                                                                                                                                         |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Package     | turbo_tests2                                                                                                                                                                                                                                                                                                                                  |
+| Description | 🚀 turbo_tests2`is an RSpec parallel test runner. It uses runtime_groups for process counts, pid bookkeeping, file grouping, and runtime balancing, and replaces interleaved worker output with incremental summarized RSpec reporting. Source code of`turbo_test2` gem is based on Discourse and Rubygems work in this area (see README.md). |
+| Homepage    | https://github.com/galtzo-floss/turbo_tests2                                                                                                                                                                                                                                                                                                  |
+| Source      | https://github.com/galtzo-floss/turbo_tests2                                                                                                                                                                                                                                                                                                  |
+| License     | `MIT`                                                                                                                                                                                                                                                                                                                                         |
+| Funding     | https://github.com/sponsors/pboling, https://ko-fi.com/pboling, https://liberapay.com/pboling/donate, https://opencollective.com/galtzo-floss, https://thanks.dev/u/gh/pboling, https://www.buymeacoffee.com/pboling                                                                                                                          |
+
 <!-- kettle-jem:metadata:end -->
