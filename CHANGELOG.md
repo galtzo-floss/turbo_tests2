@@ -22,11 +22,12 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 10 project files since the last release:
+- [kc] kettle-jem/template: updated 29 project files since the last release:
   - code and tests (1)
   - dependencies (6)
   - documentation (1)
   - other (2)
+  - workflows (19)
 
 - kettle-jem-template-20261204-002 - Gated the `AGENTS.md` `autoload` loading
   guidance on Ruby `>= 3.2` (and single-threaded CLIs), recommending eager `require_relative` (`require` on `< 1.9.2`) for multi-threaded `< 3.2` or TruffleRuby libraries.
