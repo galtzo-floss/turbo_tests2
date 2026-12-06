@@ -22,6 +22,23 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [4.0.4] - 2026-12-05
+
+- TAG: [v4.0.4][4.0.4t]
+- COVERAGE: 96.13% -- 1117/1162 lines in 12 files
+- BRANCH COVERAGE: 83.20% -- 307/369 branches in 12 files
+- 36.67% documented
+
+### Changed
+
 - [kc] kettle-jem/template: updated 29 project files since the last release:
   - code and tests (1)
   - dependencies (6)
@@ -31,14 +48,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - kettle-jem-template-20261204-002 - Gated the `AGENTS.md` `autoload` loading
   guidance on Ruby `>= 3.2` (and single-threaded CLIs), recommending eager `require_relative` (`require` on `< 1.9.2`) for multi-threaded `< 3.2` or TruffleRuby libraries.
-
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
 
 ## [4.0.3] - 2026-12-04
 
@@ -893,7 +902,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Initial release
 
-[Unreleased]: https://github.com/galtzo-floss/turbo_tests2/compare/v4.0.3...HEAD
+[Unreleased]: https://github.com/galtzo-floss/turbo_tests2/compare/v4.0.4...HEAD
+[4.0.4]: https://github.com/galtzo-floss/turbo_tests2/compare/v4.0.3...v4.0.4
+[4.0.4t]: https://github.com/galtzo-floss/turbo_tests2/releases/tag/v4.0.4
 [4.0.3]: https://github.com/galtzo-floss/turbo_tests2/compare/v4.0.2...v4.0.3
 [4.0.3t]: https://github.com/galtzo-floss/turbo_tests2/releases/tag/v4.0.3
 [4.0.2]: https://github.com/galtzo-floss/turbo_tests2/compare/v4.0.1...v4.0.2
