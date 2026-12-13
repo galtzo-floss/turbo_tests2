@@ -12,8 +12,8 @@
     {
       "file": "Appraisal.root.gemfile",
       "lines": [
-        31,
-        36
+        117,
+        122
       ]
     }
   ],
@@ -21,8 +21,8 @@
     {
       "file": "Appraisal.root.gemfile",
       "lines": [
-        32,
-        37
+        118,
+        123
       ]
     }
   ],
@@ -30,8 +30,8 @@
     {
       "file": "Appraisal.root.gemfile",
       "lines": [
-        21,
-        44
+        107,
+        130
       ]
     }
   ],
@@ -39,9 +39,9 @@
     {
       "file": "Appraisal.root.gemfile",
       "lines": [
-        20,
-        29,
-        43
+        106,
+        115,
+        129
       ]
     }
   ],
