@@ -58,8 +58,8 @@
     {
       "file": ".structuredmerge/kettle-jem.yml",
       "lines": [
-        475,
-        479
+        480,
+        484
       ]
     }
   ],
@@ -67,8 +67,8 @@
     {
       "file": ".structuredmerge/kettle-jem.yml",
       "lines": [
-        495,
-        512
+        500,
+        517
       ]
     }
   ],
@@ -76,10 +76,10 @@
     {
       "file": ".structuredmerge/kettle-jem.yml",
       "lines": [
-        474,
-        478,
-        494,
-        511
+        479,
+        483,
+        499,
+        516
       ]
     }
   ],
