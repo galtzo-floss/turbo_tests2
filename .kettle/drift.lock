@@ -45,21 +45,12 @@
       ]
     }
   ],
-  "out != \"\" { print > out }\n' \"$bundle\"": [
-    {
-      "file": ".github/workflows/platforms.yml",
-      "lines": [
-        91,
-        120
-      ]
-    }
-  ],
   "preference: destination\nfile_type: gemfile": [
     {
       "file": ".structuredmerge/kettle-jem.yml",
       "lines": [
-        480,
-        484
+        479,
+        483
       ]
     }
   ],
@@ -67,8 +58,8 @@
     {
       "file": ".structuredmerge/kettle-jem.yml",
       "lines": [
-        500,
-        517
+        499,
+        516
       ]
     }
   ],
@@ -76,19 +67,10 @@
     {
       "file": ".structuredmerge/kettle-jem.yml",
       "lines": [
-        479,
-        483,
-        499,
-        516
-      ]
-    }
-  ],
-  "subject=\"$(openssl x509 -in \"$file\" -noout -subject 2>/dev/null || true)\"\nif [ -n \"$subject\" ] && matches \"$subject\"; then": [
-    {
-      "file": ".github/workflows/platforms.yml",
-      "lines": [
-        99,
-        123
+        478,
+        482,
+        498,
+        515
       ]
     }
   ]
